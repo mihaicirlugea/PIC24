@@ -1,0 +1,16 @@
+[Inputs]
+=OP[4:0]=
+[Outputs]
+RegDest
+RegSrc
+LitSrc
+MemWr
+Mem2Reg
+RegWr
+Branch
+CE_NF
+CE_OVF
+CE_ZF
+CE_CF
+=ALUOP[2:0]=
+[BiDir]

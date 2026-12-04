@@ -1,0 +1,7 @@
+[Inputs]
+Sel
+=I0[4:0]=
+=I1[9:0]=
+[Outputs]
+=Y[15:0]=
+[BiDir]

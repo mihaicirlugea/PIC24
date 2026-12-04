@@ -1,0 +1,88 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2007 Xilinx, Inc.
+// All Right Reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 9.2.04i
+//  \   \         Application : ISE
+//  /   /         Filename : tbw_ov.ant
+// /___/   /\     Timestamp : Sat Aug 29 15:03:54 2026
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: 
+//Design Name: tbw_ov
+//Device: Xilinx
+//
+`timescale 1ns/1ps
+
+module tbw_ov;
+    reg Clk = 1'b0;
+    reg [15:0] INW0 = 16'b0000000000000000;
+    reg [15:0] INW1 = 16'b0000000000000000;
+    wire [15:0] OUTW0;
+
+    parameter PERIOD = 20;
+    parameter real DUTY_CYCLE = 0.5;
+    parameter OFFSET = 100;
+
+    initial    // Clock process for Clk
+    begin
+        #OFFSET;
+        forever
+        begin
+            Clk = 1'b0;
+            #(PERIOD-(PERIOD*DUTY_CYCLE)) Clk = 1'b1;
+            #(PERIOD*DUTY_CYCLE);
+        end
+    end
+
+    PIC24 UUT (
+        .Clk(Clk),
+        .INW0(INW0),
+        .INW1(INW1),
+        .OUTW0(OUTW0));
+
+    integer TX_FILE = 0;
+    integer TX_ERROR = 0;
+    
+    initial begin    // Annotation process for clock Clk
+        #0;
+        ANNOTATE_OUTW0;
+        #OFFSET;
+        forever begin
+            #15;
+            ANNOTATE_OUTW0;
+            #5;
+        end
+    end
+
+    initial begin  // Open the annotations file...
+        TX_FILE = $fopen("C:\\Xilinx92i\\PIC24\\tbw_ov.ano");
+        #1020 // Final time:  1020 ns
+        $display("Success! Annotation Simulation Complete.");
+        $fdisplay(TX_FILE, "Total[%d]", TX_ERROR);
+        $fclose(TX_FILE);
+        $finish;
+    end
+
+    initial begin
+        // -------------  Current Time:  105ns
+        #105;
+        INW0 = 16'b0111111111111111;
+        INW1 = 16'b0000000000000001;
+        // -------------------------------------
+    end
+
+    task ANNOTATE_OUTW0;
+        #0 begin
+            $fdisplay(TX_FILE, "Annotate[%d,OUTW0,%b]", $time, OUTW0);
+            $fflush(TX_FILE);
+            TX_ERROR = TX_ERROR + 1;
+        end
+    endtask
+
+endmodule
+

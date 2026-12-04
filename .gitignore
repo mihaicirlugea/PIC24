@@ -1,0 +1,20 @@
+﻿# Xilinx ISE / ISim generated files
+isim/
+xst/
+xlnx_auto_0_xdb/
+_ngo/
+*.bit
+*.ngc
+*.ngd
+*.ncd
+*.pcf
+*.prj_isim
+isim.wdb
+*.exe
+
+# PDF-uri locale
+/*.pdf
+
+# Fisiere locale, nepublicate
+Checklist_*
+*_ISE_Backup

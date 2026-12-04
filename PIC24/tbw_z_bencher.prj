@@ -1,0 +1,12 @@
+vhdl work "ctrl.vhd"
+vhdl work "ROM32X24_Z.vhd"
+vhdl work "ProgCnt.vhd"
+vhdl work "PC_Update.vhd"
+vhdl work "MUX_Lit.vhd"
+vhdl work "MUX2V4.vhd"
+vhdl work "MUX2V16.vhd"
+vhdl work "File_Regs.vhd"
+vhdl work "DataMem.vhd"
+vhdl work "ALU.vhd"
+verilog work "PIC24.vf"
+verilog work C:/Xilinx92i/verilog/src/glbl.v
